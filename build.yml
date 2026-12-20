@@ -1,0 +1,26 @@
+name: Build IPA
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen ldid && xcodegen generate
+      - name: Build
+        run: |
+          xcodebuild -project DoorLock.xcodeproj -scheme DoorLock \
+            -sdk iphoneos -configuration Release -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+      - name: Package IPA
+        run: |
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/DoorLock.app Payload/
+          ldid -SConfig/DoorLock.entitlements Payload/DoorLock.app/DoorLock
+          ldid -e Payload/DoorLock.app/DoorLock
+          zip -r DoorLock.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DoorLock-ipa
+          path: DoorLock.ipa

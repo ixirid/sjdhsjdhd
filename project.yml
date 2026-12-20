@@ -1,0 +1,47 @@
+name: DoorLock
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  DoorLock:
+    type: application
+    platform: iOS
+    sources: [DoorLock]
+    info:
+      path: DoorLock/Info.plist
+      properties:
+        CFBundleDisplayName: Дверь
+        NSFaceIDUsageDescription: Для открытия двери
+        NSCameraUsageDescription: Для сканирования кода карты
+        NFCReaderUsageDescription: Для чтения NFC-карт и меток
+        com.apple.developer.nfc.readersession.iso7816.select-identifiers:
+          - 325041592E5359532E4444463031
+          - A0000000031010
+          - A0000000032010
+          - A0000000041010
+          - A0000000043060
+          - A0000000980840
+          - A0000006581010
+          - A000000333010101
+          - A00000002501
+          - D2760000850100
+          - D2760000850101
+        com.apple.developer.nfc.readersession.felica.systemcodes: ["FFFF", "0003", "8008", "12FC"]
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+    entitlements:
+      path: Config/DoorLock.entitlements
+      properties:
+        application-identifier: ABCDE12345.com.example.doorlock
+        com.apple.developer.team-identifier: ABCDE12345
+        com.apple.developer.nfc.readersession.formats: [TAG, NDEF]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.doorlock
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
